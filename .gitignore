@@ -1,0 +1,19 @@
+# Arquivos compilados
+*.o
+*.out
+*.exe
+
+# Diretórios de build
+/build/
+/bin/
+
+# Logs
+*.log
+
+# Arquivos temporários
+*~
+*.swp
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
