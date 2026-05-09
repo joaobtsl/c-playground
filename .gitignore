@@ -17,3 +17,6 @@
 # Arquivos de sistema
 .DS_Store
 Thumbs.db
+
+# Arquivos do CLion
+/.idea/
