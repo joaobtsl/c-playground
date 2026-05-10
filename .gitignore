@@ -6,6 +6,7 @@
 # Diretórios de build
 /build/
 /bin/
+/output/
 
 # Logs
 *.log
