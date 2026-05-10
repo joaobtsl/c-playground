@@ -10,6 +10,8 @@ typedef struct Node {
 
 
 void imprimirNode(Node *);
+void inserirNode(Node *, int);
+void freeLista(Node *);
 
 
 int main() {
@@ -23,10 +25,11 @@ int main() {
     no02->data = 343;
     no02->next = NULL;
 
+    //imprimirNode(no01);
+    inserirNode(no01, 2401);
     imprimirNode(no01);
 
-    free(no01);
-    free(no02);
+    freeLista(no01);
     
     return 0;
 }
@@ -34,8 +37,34 @@ int main() {
 
 void imprimirNode(Node *N) {
 
-    while(N != NULL) {
+    while (N != NULL) {
         printf("\n %d ", N->data);
         N = N->next;
+    }
+}
+
+
+void inserirNode(Node *N, int num) {
+    
+    Node *no03 = malloc(sizeof(Node));
+
+    while (N->next != NULL) {
+        N = N->next;
+    }
+
+    N->next = no03;
+    N = no03;
+    N->data = num;
+    N->next = NULL;
+}
+
+void freeLista(Node *N) {
+
+    Node *adre;
+
+    while (N != NULL) {
+        adre = N->next;
+        free(N);
+        N = adre;
     }
 }
