@@ -1,19 +1,26 @@
-// Arquivo de lista ligada em C
+// arquivo de lista ligada em c
 
 #include <stdio.h>
 #include <stdlib.h>
 
+// no da lista ligada com valor e ponteiro para o proximo
 typedef struct Node {
-    int data;
-    struct Node *next;
+    int data;           // valor armazenado
+    struct Node *next;  // ponteiro para o proximo no
 } Node;
 
 
+// insere no no inicio da lista
 Node *inserirNodeInicio(Node *, int);
+// insere no no final da lista
 void inserirNodeFim(Node *, int);
+// remove o primeiro no
 Node *removerNodeInicio(Node *);
+// remove no com valor especifico
 Node *removerNode(Node *, int);
+// libera toda a memoria da lista
 void freeLista(Node *);
+// imprime todos os nos
 void imprimirNode(Node *);
 
 
@@ -41,58 +48,65 @@ int main() {
 }
 
 
+// insere novo no no inicio da lista
 Node *inserirNodeInicio(Node *N, int num) {
-
+    // aloca novo no
     Node *no00 = malloc(sizeof(Node));
-
+    // novo no aponta para o anterior primeiro no
     no00->next = N;
     N = no00;
     N->data = num;
-
+    // retorna o novo primeiro no
     return no00;
 }
 
 
+// insere novo no no final da lista
 void inserirNodeFim(Node *N, int num) {
-    
+    // aloca novo no
     Node *no03 = malloc(sizeof(Node));
-
+    // percorre ate o final da lista
     while (N->next != NULL) {
         N = N->next;
     }
-
+    // conecta o ultimo no ao novo no
     N->next = no03;
     N = no03;
     N->data = num;
-    N->next = NULL;
+    N->next = NULL; // marca como ultimo no
 }
 
 
+// remove o primeiro no da lista
 Node *removerNodeInicio(Node *N) {
-
+    // guarda o primeiro no temporariamente
     Node *temp = N;
+    // move o ponteiro para o segundo no
     N = N->next;
+    // libera a memoria do primeiro no
     free(temp);
+    // retorna o novo primeiro no
     return N;
-
 }
 
 
+// remove no com valor especifico
 Node *removerNode(Node *N, int num) {
-
+    // prev: no anterior; noI: guarda o inicio para retorno
     Node *prev = N;
     Node *noI = N;
-
-    if (N->data == num) {   // se a primeira celula contem o item
+    // se o primeiro no contem o valor a remover
+    if (N->data == num) {
         prev = N->next;
         free(N);
         noI = prev;
     } else {
-        while (N->data != num && N->next != NULL) {     // while para achar o no que queremos remover
+        // procura o no com o valor desejado
+        while (N->data != num && N->next != NULL) {
             prev = N;
             N = N->next;
         }
-
+        // se encontrou o no, remove-o desviando a ligacao
         if (N->data == num) {
             prev->next = N->next;
             free(N);
@@ -100,16 +114,17 @@ Node *removerNode(Node *N, int num) {
             prev = noI;
         }
     }
-    
+    // retorna o inicio da lista (pode ser diferente se removeu o primeiro)
     return noI;
 }
 
 
+// libera toda a memoria da lista
 void freeLista(Node *N) {
-
     Node *adre;
-
+    // percorre e libera cada no
     while (N != NULL) {
+        // guarda o proximo antes de liberar o atual
         adre = N->next;
         free(N);
         N = adre;
@@ -117,8 +132,9 @@ void freeLista(Node *N) {
 }
 
 
+// imprime todos os nos da lista
 void imprimirNode(Node *N) {
-
+    // percorre e imprime cada valor
     while (N != NULL) {
         printf("\n %d ", N->data);
         N = N->next;
