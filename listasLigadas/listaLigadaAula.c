@@ -30,7 +30,7 @@ Lista criarListaVazia();			// cria uma lista vazia
 Lista inserirInicio(Lista, int);	// insere um novo no no inicio da lista
 int obterPosicao(Lista, int);		// retorna a posicao de um no
 int obterElemento(Lista, int);		// retorna o elemento na posicao k ou ghost
-Celula *buscar(Lista, int); 		// retorna o endereço da celula que contem o item;
+Celula *buscar(Lista, int); 		// retorna o endereï¿½o da celula que contem o item;
 bool verificarListaVazia(Lista);	// verifica se a lista esta vazia
 void exibirLista(Lista);			// imprime toda a lista
 
@@ -107,7 +107,7 @@ bool verificarListaVazia(Lista L) {
 
 void exibirLista(Lista C) {
 	Celula *p;	// apontador
-	
+
 	if (C.inicio == NULL) {
 		printf("\nLista vazia!!!");
 	} else {
