@@ -1,5 +1,6 @@
 # Arquivos compilados
 *.o
+*.obj
 *.out
 *.exe
 
@@ -21,3 +22,10 @@ Thumbs.db
 
 # Arquivos do CLion
 /.idea/
+
+# Arquivos gerados pelo debugger
+*.pdb
+*.dSYM/
+*.ilk
+core
+*.idb
