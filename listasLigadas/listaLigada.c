@@ -22,7 +22,8 @@ typedef struct {
 Lista criarLista();                         // Inicializa campos com NULL e zero
 
 // MANIPULAÇÃO
-void inserirLista(Lista *, int);            // Insere no início (menor custo)
+void inserirListaPrimeiro(Lista *, int);    // Insere no início (menor custo)
+void inserirListaUltimo(Lista *, int);      // Insere no último
 void removerPrimeiro(Lista *);              // Remove o primeiro elemento
 void removerUltimo(Lista *);                // Exercício: remove o último registro
 
@@ -40,8 +41,8 @@ void esvaziarLista(Lista *);                // Libera todo o espaço alocado no 
 int main() {
     Lista A = criarLista();                 // cria a cabeça da lista
 
-    inserirLista(&A, 7);
-    inserirLista(&A, 117);
+    inserirListaPrimeiro(&A, 7);
+    inserirListaPrimeiro(&A, 117);
     //removerPrimeiro(&A);
     removerUltimo(&A);
 
@@ -62,7 +63,7 @@ Lista criarLista() {
 }
 
 
-void inserirLista(Lista *L, int num) {
+void inserirListaPrimeiro(Lista *L, int num) {
     Celula *Node = malloc(sizeof(Celula));
 
     Node->next = L->inicio;
