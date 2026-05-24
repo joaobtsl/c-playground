@@ -1,4 +1,9 @@
-// Lista de exercícios oficial
+/*	Tipo Lista Ligada com cabeca
+	Arquivo: listaLigadaAula.c
+	Autor: Joao Batistella da Costa
+	Data: 24/05/2026
+	Descricao: Implementa o tipo Lista com representacao por encadeamento
+*/
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -48,49 +53,50 @@ Lista separarLista(Lista *, int);                    // Divide a lista em duas l
 
 int main() {
 
-  Lista A = criarLista();
-  No *ptrBusca;
-  int valorBusca = 49;
+  Lista L = criarLista();
+  No *busca;
 
-  printf("--- Testando Operacoes de Lista ---\n");
-  printf("Lista vazia? %s\n", verificarVazia(A) ? "Sim" : "Nao");
+  printf("=== TESTE DE FUNCOES IMPLEMENTADAS ===\n");
 
-  printf("\nInserindo: 7 (inicio), 49 (fim), 1 (inicio), 343 (fim)\n");
-  inserirPrimeiro(&A, 7);
-  inserirUltimo(&A, 49);
-  inserirPrimeiro(&A, 1);
-  inserirUltimo(&A, 343);
-  
-  printf("Estado atual da lista:");
-  exibirLista(A);
-  printf("Tamanho: %d\n", obterTamanho(A));
+  // 1. Teste de Vazia e Tamanho inicial
+  printf("Lista nova esta vazia? %s\n", verificarVazia(L) ? "Sim" : "Nao");
+  printf("Tamanho inicial: %d\n", obterTamanho(L));
 
-  printf("\nElemento na posicao 2: %d\n", obterElemento(A, 2));
-  printf("Elemento na posicao 4: %d\n", obterElemento(A, 4));
+  // 2. Teste de Insercao
+  printf("\nInserindo: 10(P), 20(U), 5(P), 30(U)...\n");
+  inserirPrimeiro(&L, 10);
+  inserirUltimo(&L, 20);
+  inserirPrimeiro(&L, 5);
+  inserirUltimo(&L, 30);
+  exibirLista(L); // Esperado: 5 10 20 30
+  printf("Tamanho atual: %d\n", obterTamanho(L));
 
-  printf("\nBuscando o item %d...", valorBusca);
-  ptrBusca = buscarItem(A, valorBusca);
-  if (ptrBusca != NULL) {
-    printf(" Encontrado! Endereco: %p, Valor: %d\n", (void*)ptrBusca, ptrBusca->item);
-  } else {
-    printf(" Nao encontrado.\n");
-  }
+  // 3. Teste de Acesso e Busca
+  printf("\nElemento na posicao 3: %d (Esperado: 20)\n", obterElemento(L, 3));
+  busca = buscarItem(L, 10);
+  printf("Busca por valor 10: %s\n", busca != NULL ? "Encontrado!" : "Nao encontrado.");
+  busca = buscarItem(L, 99);
+  printf("Busca por valor 99: %s\n", busca != NULL ? "Encontrado!" : "Nao encontrado (Correto).");
 
-  printf("\nRemovendo o primeiro elemento...");
-  removerPrimeiro(&A);
-  exibirLista(A);
-  
-  printf("Removendo o ultimo elemento...");
-  removerUltimo(&A);
-  exibirLista(A);
-  
-  printf("Tamanho final: %d\n", obterTamanho(A));
-  printf("Lista vazia? %s\n", verificarVazia(A) ? "Sim" : "Nao");
+  // 4. Teste de Remocao
+  printf("\nRemovendo primeiro e ultimo...\n");
+  removerPrimeiro(&L);
+  removerUltimo(&L);
+  exibirLista(L); // Esperado: 10 20
+  printf("Tamanho pos-remocao: %d\n", obterTamanho(L));
+
+  // 5. Teste do Destrutor
+  printf("\nEsvaziando a lista...\n");
+  L = esvaziarLista(L);
+  printf("Lista vazia agora? %s\n", verificarVazia(L) ? "Sim" : "Nao");
+  printf("Tamanho final: %d\n", obterTamanho(L));
+
+  printf("======================================\n");
 
   return 0;
 }
 
-
+// cria uma lista vazia
 Lista criarLista() {
 
   Lista L;
@@ -99,7 +105,7 @@ Lista criarLista() {
   return L;
 }
 
-
+//insere na primeira posicao
 void inserirPrimeiro(Lista *L, int num) {
 
   No *node = malloc(sizeof(No));
@@ -109,9 +115,10 @@ void inserirPrimeiro(Lista *L, int num) {
   L->tamanho++;
 }
 
-
+// insere um no na ultima posicao
 void inserirUltimo(Lista *L, int num) {
 
+  // criacao e preenchimento do novo no
   No *node = malloc(sizeof(No));
   node->next = NULL;
   node->item = num;
@@ -119,6 +126,7 @@ void inserirUltimo(Lista *L, int num) {
   if (L->inicio == NULL) {
     L->inicio = node;
   } else {
+    // apontador para chegar no ultimo no
     No *ap = L->inicio;
 
     while (ap->next != NULL) {
@@ -127,38 +135,43 @@ void inserirUltimo(Lista *L, int num) {
 
     ap->next = node;
   }
+
   L->tamanho++;
 }
 
-
+// remove o primeiro no da lista
 void removerPrimeiro(Lista *L) {
 
   if (L->inicio != NULL) {
+    // cria apontador e o coloca no segundo no
     No *ap = L->inicio;
     ap = ap->next;
+
     free(L->inicio);
     L->inicio = ap;
     L->tamanho--;
   }
 }
 
-
+// remove o ultimo no
 void removerUltimo(Lista *L) {
 
   if (L->inicio != NULL) {
     No *ap = L->inicio;
     No *ant = NULL;
 
+    // move o apontador e salva o no anterior
     if (L->tamanho > 1) {
       while (ap->next != NULL) {
         ant = ap;
         ap = ap->next;
       }
 
-      free(ap);
       ant->next = NULL;
+      free(ap);
       L->tamanho--;
 
+    // se houver apenas um no
     } else {
       free(L->inicio);
       L->inicio = NULL;
@@ -167,7 +180,7 @@ void removerUltimo(Lista *L) {
   }
 }
 
-
+// retorna 1 se vazia, 0 se !vazia
 int verificarVazia(Lista L) {
 
   int ver = 0;
@@ -179,7 +192,7 @@ int verificarVazia(Lista L) {
   return ver;
 }
 
-
+// retorna o tamanho da lista
 int obterTamanho(Lista L) {
 
   int tamanho = 0;
@@ -187,17 +200,18 @@ int obterTamanho(Lista L) {
   return tamanho;
 }
 
-
+// retorna o elemento no indice desejado
 int obterElemento(Lista L, int indice) {
 
   int elemento = 0;
 
   if (indice > 0 && indice <= L.tamanho && L.inicio != NULL) {
-    int i;
+    int i = 1;
     No *ap = L.inicio;
 
-    for (i = 1; i < indice; i++) {
+    while (i < indice) {
       ap = ap->next;
+      i++;
     }
 
     elemento = ap->item;
@@ -206,7 +220,7 @@ int obterElemento(Lista L, int indice) {
   return elemento;
 }
 
-
+// retorna o endereco da primeira ocorrencia de um certo item na lista
 No *buscarItem(Lista L, int num) {
 
   No *ap = NULL;
@@ -219,44 +233,24 @@ No *buscarItem(Lista L, int num) {
   return ap;
 }
 
-
-Lista esvaziarLista(Lista L) {
-
-  if (L.inicio != NULL) {
-    No *ap = L.inicio;
-    No *prox = ap->next;
-
-    while (prox->next != NULL) {
-      free(ap);
-      ap = prox;
-      prox = prox->next;
-    }
-
-    free(ap);
-    L.inicio = NULL;
-    L.tamanho = 0;
-  }
-}
-
-
+// esvazia a lista
 Lista esvaziarLista(Lista L) {
 
   No *ap = L.inicio;
-  No *prox = ap->next;
+  No *prox;
 
   while (ap != NULL) {
+    prox = ap->next;
     free(ap);
     ap = prox;
-    prox = prox->next;
   }
 
   L.inicio = NULL;
   L.tamanho = 0;
-  
   return L;
 }
 
-
+// exibe a lista no terminal
 void exibirLista(Lista L) {
 
   No *temp;
