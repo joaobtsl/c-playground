@@ -31,7 +31,7 @@ No* buscarItem(Lista, int);               // Exercício: busca endereço do elem
 void exibirLista(Lista);                  // Mostra todos os elementos
 
 // DESTRUTOR
-void esvaziarLista(Lista);                // Libera todo o espaço alocado no Heap
+Lista esvaziarLista(Lista);                // Libera todo o espaço alocado no Heap
 
 // EXERCÍCIOS
 void buscaRemove(Lista *, int);                      // Remove a primeira ocorrência da célula que contém y
@@ -48,21 +48,44 @@ Lista separarLista(Lista *, int);                    // Divide a lista em duas l
 
 int main() {
 
-  Lista A;
+  Lista A = criarLista();
+  No *ptrBusca;
+  int valorBusca = 49;
 
-  A = criarLista();
+  printf("--- Testando Operacoes de Lista ---\n");
+  printf("Lista vazia? %s\n", verificarVazia(A) ? "Sim" : "Nao");
+
+  printf("\nInserindo: 7 (inicio), 49 (fim), 1 (inicio), 343 (fim)\n");
+  inserirPrimeiro(&A, 7);
+  inserirUltimo(&A, 49);
   inserirPrimeiro(&A, 1);
-  //inserirPrimeiro(&A, 7);
-  //inserirUltimo(&A, 49);
-
-  exibirLista(A);
-
+  inserirUltimo(&A, 343);
   
-  removerUltimo(&A);
-  
-  removerUltimo(&A);
-
+  printf("Estado atual da lista:");
   exibirLista(A);
+  printf("Tamanho: %d\n", obterTamanho(A));
+
+  printf("\nElemento na posicao 2: %d\n", obterElemento(A, 2));
+  printf("Elemento na posicao 4: %d\n", obterElemento(A, 4));
+
+  printf("\nBuscando o item %d...", valorBusca);
+  ptrBusca = buscarItem(A, valorBusca);
+  if (ptrBusca != NULL) {
+    printf(" Encontrado! Endereco: %p, Valor: %d\n", (void*)ptrBusca, ptrBusca->item);
+  } else {
+    printf(" Nao encontrado.\n");
+  }
+
+  printf("\nRemovendo o primeiro elemento...");
+  removerPrimeiro(&A);
+  exibirLista(A);
+  
+  printf("Removendo o ultimo elemento...");
+  removerUltimo(&A);
+  exibirLista(A);
+  
+  printf("Tamanho final: %d\n", obterTamanho(A));
+  printf("Lista vazia? %s\n", verificarVazia(A) ? "Sim" : "Nao");
 
   return 0;
 }
@@ -182,6 +205,40 @@ int obterElemento(Lista L, int indice) {
 
   return elemento;
 }
+
+
+No *buscarItem(Lista L, int num) {
+
+  No *ap = NULL;
+  ap = L.inicio;
+    
+  while (ap != NULL && ap->item != num) {
+    ap = ap->next;
+  }
+
+  return ap;
+}
+
+
+Lista esvaziarLista(Lista L) {
+
+  if (L.inicio != NULL) {
+    No *ap = L.inicio;
+    No *prox = ap->next;
+
+    while (prox->next != NULL) {
+      free(ap);
+      ap = prox;
+      prox = prox->next;
+    }
+
+    free(ap);
+    L.inicio = NULL;
+    L.tamanho = 0;
+  }
+}
+
+
 
 
 void exibirLista(Lista L) {
