@@ -28,7 +28,7 @@ void removerPrimeiro(Lista *);              // Remove o primeiro elemento
 void removerUltimo(Lista *);                // Exercício: remove o último registro
 
 // ACESSO E BUSCA
-int verListaVazia(Lista *);                // Verifica se inicio é NULL
+int verListaVazia(Lista *);                 // Verifica se inicio é NULL
 int obterTamanho(Lista *);                  // Exercício: devolve o tamanho da lista
 int obterElemento(Lista *, int);            // Exercício: devolve o elemento de ordem k
 Celula* buscarItem(Lista *, int);           // Exercício: busca endereço do elemento y
@@ -103,7 +103,7 @@ void removerUltimo(Lista *L) {
 
             while (temp1->next != NULL) {
                 
-                temp2 = temp1;          // pega o punúltimo nó
+                temp2 = temp1;          // pega o penúltimo nó
                 temp1 = temp1->next;    // pega o último nó
 
             }
