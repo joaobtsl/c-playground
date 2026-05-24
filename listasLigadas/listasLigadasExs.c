@@ -38,11 +38,11 @@ void buscaRemove(Lista *, int);                      // Remove a primeira ocorr�
 void buscaInsere(Lista *, int);                      // Insere no início uma célula com o valor y somente se esse valor não ocorre na lista.
 void trocarNos(Lista *, No *, No *);                 // Troca a posição das duas células. Suponha que as referências sejam válidas, diferentes de NULL
 int verificarCrescente(Lista);                       // Verifica se a lista está em ordem crescente. Suponha que a lista não contenha duplicata
-int verificarIgaul(Lista, Lista);                    // Verifica se as duas listas contêm os memsmo elementos, não importa a ordem. As listas não contêm duplicatas
+int verificarMesmosElementos(Lista, Lista);          // Verifica se as duas listas contêm os mesmo elementos, não importa a ordem. As listas não contêm duplicatas
+int verificarMesmaOrdem(Lista, Lista);               // Verificar se as duas listas são iguais, isto é, se contêm os mesmos elementos, na mesma ordem
 Lista concatenarListas(Lista *, Lista *);            // Constrói uma nova lista com a concatenação das listas na ordem dos parâmetros
 Lista inverterOrdem(Lista);                          // Inverte a ordem dos elementos de uma lista, sem criar novas células
-int verificarIgual(Lista, Lista);                    // Verificar se as duas listas são iguais, isto é, se contêm os mesmos elementos, na mesma ordem
-Lista separarLista(Lista *, int);                    // Divide a lista em duas listas, de modo que a segunda começe no primeiro elementos após a primeira ocorrência de y na original
+Lista separarLista(Lista *, int);                    // Divide a lista em duas listas, de modo que a segunda comece no primeiro elemento após a primeira ocorrência de y na original
                                                      // A original deve conter y como último elemento
 
 
@@ -94,17 +94,12 @@ void inserirUltimo(Lista *L, int num) {
   node->item = num;
 
   if (L->inicio == NULL) {
-
     L->inicio = node;
-
   } else {
-
     No *ap = L->inicio;
 
     while (ap->next != NULL) {
-
       ap = ap->next;
-
     }
 
     ap->next = node;
@@ -116,7 +111,6 @@ void inserirUltimo(Lista *L, int num) {
 void removerPrimeiro(Lista *L) {
 
   if (L->inicio != NULL) {
-
     No *ap = L->inicio;
     ap = ap->next;
     free(L->inicio);
@@ -129,12 +123,10 @@ void removerPrimeiro(Lista *L) {
 void removerUltimo(Lista *L) {
 
   if (L->inicio != NULL) {
-
     No *ap = L->inicio;
     No *ant = NULL;
 
     if (L->tamanho > 1) {
-
       while (ap->next != NULL) {
         ant = ap;
         ap = ap->next;
@@ -143,8 +135,8 @@ void removerUltimo(Lista *L) {
       free(ap);
       ant->next = NULL;
       L->tamanho--;
-    } else {
 
+    } else {
       free(L->inicio);
       L->inicio = NULL;
       L->tamanho--;
@@ -158,9 +150,7 @@ int verificarVazia(Lista L) {
   int ver = 0;
 
   if (L.inicio == NULL) {
-
     ver = 1;
-
   }
 
   return ver;
@@ -180,14 +170,11 @@ int obterElemento(Lista L, int indice) {
   int elemento = 0;
 
   if (indice > 0 && indice <= L.tamanho && L.inicio != NULL) {
-
-    int i = 1;
+    int i;
     No *ap = L.inicio;
 
-    for (i; i < indice; i++) {
-
+    for (i = 1; i < indice; i++) {
       ap = ap->next;
-
     }
 
     elemento = ap->item;
@@ -202,11 +189,8 @@ void exibirLista(Lista L) {
   No *temp;
 
   if (L.inicio == NULL) {
-
     printf("\nA lista esta vazia!");
-
   } else {
-
     printf("\n");
     temp = L.inicio;
 
