@@ -239,6 +239,22 @@ Lista esvaziarLista(Lista L) {
 }
 
 
+Lista esvaziarLista(Lista L) {
+
+  No *ap = L.inicio;
+  No *prox = ap->next;
+
+  while (ap != NULL) {
+    free(ap);
+    ap = prox;
+    prox = prox->next;
+  }
+
+  L.inicio = NULL;
+  L.tamanho = 0;
+  
+  return L;
+}
 
 
 void exibirLista(Lista L) {
