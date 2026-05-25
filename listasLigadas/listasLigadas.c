@@ -250,6 +250,31 @@ Lista esvaziarLista(Lista L) {
   return L;
 }
 
+// busca um item e se ele estiver na lista, o remove
+void buscaRemove(Lista *L, int num) {
+
+  if (L->inicio != NULL) {
+    No *ap = L->inicio;
+    No *ant = ap;
+
+    while (ap != NULL && ap->item != num) {
+      ant = ap;
+      ap = ap->next;
+    }
+
+    if (ap != NULL) {
+      if (ap == L->inicio) {
+        L->inicio = ap->next;
+      } else {
+        ant->next = ap->next;
+      }
+
+      free(ap);
+      L->tamanho--;
+    }
+  }
+}
+
 // exibe a lista no terminal
 void exibirLista(Lista L) {
 
