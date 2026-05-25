@@ -275,6 +275,24 @@ void buscaRemove(Lista *L, int num) {
   }
 }
 
+// insere um item na lista apenas se ele não ja estiver la
+void buscaInsere(Lista *L, int num) {
+
+  No *ap = L->inicio;
+
+  while (ap != NULL && ap->item != num) {
+    ap = ap->next;
+  }
+
+  if (ap == NULL) {
+    No *node = malloc(sizeof(No));
+    node->item = num;
+    node->next = L->inicio;
+    L->inicio = node;
+    L->tamanho++;
+  }
+}
+
 // exibe a lista no terminal
 void exibirLista(Lista L) {
 
