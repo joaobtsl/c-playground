@@ -54,44 +54,55 @@ Lista separarLista(Lista *, int);                    // Divide a lista em duas l
 int main() {
 
   Lista L = criarLista();
-  No *busca;
+  No *n1, *n2;
 
-  printf("=== TESTE DE FUNCOES IMPLEMENTADAS ===\n");
+  printf("=== TESTE DAS FUNCOES DE LOGICA ===\n");
 
-  // 1. Teste de Vazia e Tamanho inicial
-  printf("Lista nova esta vazia? %s\n", verificarVazia(L) ? "Sim" : "Nao");
-  printf("Tamanho inicial: %d\n", obterTamanho(L));
+  // 1. Teste buscaInsere (Evita duplicatas)
+  printf("\n--- Testando buscaInsere ---\n");
+  printf("Inserindo 10, 20, 10 (duplicado), 30...\n");
+  buscaInsere(&L, 10);
+  buscaInsere(&L, 20);
+  buscaInsere(&L, 10); // Nao deve inserir novamente
+  buscaInsere(&L, 30);
+  exibirLista(L); // Esperado: 30 20 10 (insere no inicio)
+  printf("Tamanho esperado 3: %d\n", obterTamanho(L));
 
-  // 2. Teste de Insercao
-  printf("\nInserindo: 10(P), 20(U), 5(P), 30(U)...\n");
-  inserirPrimeiro(&L, 10);
-  inserirUltimo(&L, 20);
-  inserirPrimeiro(&L, 5);
-  inserirUltimo(&L, 30);
-  exibirLista(L); // Esperado: 5 10 20 30
-  printf("Tamanho atual: %d\n", obterTamanho(L));
+  // 2. Teste buscaRemove
+  printf("\n--- Testando buscaRemove ---\n");
+  printf("Removendo 20 (meio)...\n");
+  buscaRemove(&L, 20);
+  exibirLista(L); // Esperado: 30 10
+  printf("Removendo 30 (inicio)...\n");
+  buscaRemove(&L, 30);
+  exibirLista(L); // Esperado: 10
+  printf("Removendo 99 (nao existe)...\n");
+  buscaRemove(&L, 99);
+  exibirLista(L);
 
-  // 3. Teste de Acesso e Busca
-  printf("\nElemento na posicao 3: %d (Esperado: 20)\n", obterElemento(L, 3));
-  busca = buscarItem(L, 10);
-  printf("Busca por valor 10: %s\n", busca != NULL ? "Encontrado!" : "Nao encontrado.");
-  busca = buscarItem(L, 99);
-  printf("Busca por valor 99: %s\n", busca != NULL ? "Encontrado!" : "Nao encontrado (Correto).");
-
-  // 4. Teste de Remocao
-  printf("\nRemovendo primeiro e ultimo...\n");
-  removerPrimeiro(&L);
-  removerUltimo(&L);
-  exibirLista(L); // Esperado: 10 20
-  printf("Tamanho pos-remocao: %d\n", obterTamanho(L));
-
-  // 5. Teste do Destrutor
-  printf("\nEsvaziando a lista...\n");
+  // Preparando lista para trocarNos
   L = esvaziarLista(L);
-  printf("Lista vazia agora? %s\n", verificarVazia(L) ? "Sim" : "Nao");
-  printf("Tamanho final: %d\n", obterTamanho(L));
+  inserirUltimo(&L, 1);
+  inserirUltimo(&L, 2);
+  inserirUltimo(&L, 3);
+  inserirUltimo(&L, 4);
+  printf("\nLista para troca: "); exibirLista(L); // 1 2 3 4
 
-  printf("======================================\n");
+  // 3. Teste trocarNos
+  printf("\n--- Testando trocarNos ---\n");
+  n1 = buscarItem(L, 1);
+  n2 = buscarItem(L, 3);
+  printf("Trocando 1 e 3 (nao consecutivos)...\n");
+  trocarNos(&L, n1, n2);
+  exibirLista(L); // Esperado: 3 2 1 4
+
+  n1 = buscarItem(L, 1);
+  n2 = buscarItem(L, 4);
+  printf("Trocando 1 e 4 (consecutivos no fim)...\n");
+  trocarNos(&L, n1, n2);
+  exibirLista(L); // Esperado: 3 2 4 1
+
+  printf("\n===============================\n");
 
   return 0;
 }
@@ -290,6 +301,74 @@ void buscaInsere(Lista *L, int num) {
     node->next = L->inicio;
     L->inicio = node;
     L->tamanho++;
+  }
+}
+
+// troca a posicao de dois nos
+// troca a posicao de dois nos
+void trocarNos(Lista *L, No *prim, No *seg) {
+
+  if (L->tamanho > 1 && prim != NULL && seg != NULL && prim != seg) {
+    No *pAp = L->inicio;
+    No *pAnt = NULL;
+    No *sAp = L->inicio;
+    No *sAnt = NULL;
+
+    // acha o primeiro no
+    while (pAp != prim) {
+      pAnt = pAp;
+      pAp = pAp->next;
+    }
+
+    // acha o segundo no
+    while (sAp != seg) {
+      sAnt = sAp;
+      sAp = sAp->next;
+    }
+
+    // troca os nos consecutivos
+    if (pAp == sAnt) {  // primeiro no vem antes do segundo
+
+      if (pAnt != NULL) {
+        pAnt->next = sAp;
+      } else {
+        L->inicio = sAp;
+      }
+
+      pAp->next = sAp->next;
+      sAp->next = pAp;
+
+    } else if (sAp == pAnt) {   // segundo no vem antes do primeiro
+
+      if (sAnt != NULL) {
+        sAnt->next = pAp;
+      } else {
+        L->inicio = pAp;
+      }
+
+      sAp->next = pAp->next;
+      pAp->next = sAp;
+
+    } else {  // os nos nao sao consecutivos
+
+      No *pProx = pAp->next;
+      No *sProx = sAp->next;
+
+      if (pAnt == NULL) {
+        L->inicio = sAp;
+      } else {
+        pAnt->next = sAp;
+      }
+
+      if (sAnt == NULL) {
+        L->inicio = pAp;
+      } else {
+        sAnt->next = pAp;
+      }
+
+      pAp->next = sProx;
+      sAp->next = pProx;
+    }
   }
 }
 
