@@ -305,7 +305,6 @@ void buscaInsere(Lista *L, int num) {
 }
 
 // troca a posicao de dois nos
-// troca a posicao de dois nos
 void trocarNos(Lista *L, No *prim, No *seg) {
 
   if (L->tamanho > 1 && prim != NULL && seg != NULL && prim != seg) {
