@@ -371,6 +371,26 @@ void trocarNos(Lista *L, No *prim, No *seg) {
   }
 }
 
+// verifica se uma lista esta em ordem crescente
+int verificarCrescente(Lista L) {
+
+    int crescente = 1;
+
+    if (L.tamanho > 1) {
+      No *ap = L.inicio;
+
+      while (ap != NULL && ap->next != NULL && crescente == 1) {
+        if (ap->item > ap->next->item) {
+          crescente = 0;
+        }
+
+        ap = ap->next;
+      }
+    }
+
+    return crescente;
+}
+
 // exibe a lista no terminal
 void exibirLista(Lista L) {
 
