@@ -391,6 +391,8 @@ int verificarCrescente(Lista L) {
     return crescente;
 }
 
+
+
 // exibe a lista no terminal
 void exibirLista(Lista L) {
 

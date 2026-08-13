@@ -32,7 +32,7 @@ void removerPrimeiro(Lista *);               // Remove o primeiro elemento
 void removerUltimo(Lista *);                 // Exercício: remove o último registro
 
 // ACESSO E BUSCA
-bool verificarVazia(Lista);                // Verifica se inicio é NULL
+bool verificarVazia(Lista);               // Verifica se inicio é NULL
 int obterTamanho(Lista);                  // Devolve o tamanho da lista
 int obterElemento(Lista, int);            // Devolve o elemento de ordem k
 No* buscarItem(Lista, int);               // Busca endereço do elemento y
