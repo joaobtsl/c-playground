@@ -6,7 +6,9 @@
 
 int main() {
     Lista A = criarListaVazia();
-    Lista B = criarListaVazia();
+    Lista B = criarListaCrescente(7);
+
+    exibirLista(B);
 
     /* Sugestao de ordem:
        1. criacao/exibicao
@@ -21,3 +23,34 @@ int main() {
 }
 
 /* Implemente aqui as funcoes declaradas em exercicios_listas.h. */
+Lista criarListaVazia() {
+
+    Lista L;
+    L.tamanho = 0;
+    return L;
+}
+
+
+Lista criarListaCrescente(int tam) {
+
+    Lista L;
+    L.tamanho = tam;
+
+    for (int i = 0; i < tam; i++) {
+        L.Tab[i] = i;
+    }
+
+    return L;
+}
+
+
+void exibirLista(Lista L) {
+
+    if (L.tamanho > 0) {
+        for (int i = 0; i < L.tamanho; i++) {
+            printf(" %d ", L.Tab[i]);
+        }
+    } else {
+        printf("Lista vazia.");
+    }
+}
