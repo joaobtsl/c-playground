@@ -5,10 +5,16 @@
 #include <time.h>
 
 int main() {
+    
+    srand(time(NULL));
+
     Lista A = criarListaVazia();
     Lista B = criarListaCrescente(7);
+    Lista C = criarListaAleatoria(10);
 
+    exibirLista(A);
     exibirLista(B);
+    exibirLista(C);
 
     /* Sugestao de ordem:
        1. criacao/exibicao
@@ -44,13 +50,33 @@ Lista criarListaCrescente(int tam) {
 }
 
 
+Lista criarListaAleatoria(int tam) {
+
+    Lista L;
+    L.tamanho = tam;
+
+    for (int i = 0; i < tam; i++) {
+        L.Tab[i] = rand() % 9999;
+    }
+
+    return L;
+}
+
+
+
+
 void exibirLista(Lista L) {
 
     if (L.tamanho > 0) {
+        printf("\n\n");
+
         for (int i = 0; i < L.tamanho; i++) {
             printf(" %d ", L.Tab[i]);
         }
+
+        printf("\n");
+
     } else {
-        printf("Lista vazia.");
+        printf("\n\nLista vazia.");
     }
 }
