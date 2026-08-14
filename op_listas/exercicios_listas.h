@@ -1,7 +1,7 @@
 #ifndef EXERCICIOS_LISTAS_H
 #define EXERCICIOS_LISTAS_H
 
-#define Max 600
+#define Max 12
 
 typedef struct {
     int tamanho;
