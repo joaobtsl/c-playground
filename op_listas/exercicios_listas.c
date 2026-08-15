@@ -3,13 +3,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <limits.h>
 
 int main() {
     
     srand(time(NULL));
 
-    //Lista A = criarListaVazia();
-    Lista B = criarListaCrescente(5);
+    // Lista A = criarListaVazia();
+    // Lista B = criarListaCrescente(5);
     Lista C = criarListaAleatoria(5);
 
     int z = 0;
@@ -17,13 +18,19 @@ int main() {
     //exibirLista(A);
     //exibirLista(B);
 
-    C = copiarLista(B);
+    //C = copiarLista(B);
     exibirLista(C);
 
-    z = buscarElemento(C, 5);
+    // z = buscarElemento(A, 5);
+    // exibirNumero(z);
+
+    // z = contarOcorrencias(A, 23);
+    // exibirNumero(z);
+
+    z = maximo(C);
     exibirNumero(z);
 
-    z = contarOcorrencias(C, 23);
+    z = minimo(C);
     exibirNumero(z);
 
     
@@ -187,16 +194,44 @@ int contarOcorrencias(Lista L, int num) {
 }
 
 
+int maximo(Lista L) {
+
+    int max = -1;
+
+        for (int i = 0; i < L.tamanho; i++) {
+            if (L.Tab[i] > max) {
+                max = L.Tab[i];
+            }
+        }
+
+    return max;
+}
+
+
+int minimo(Lista L) {
+
+    int min = INT_MAX;
+
+    for (int i = 0; i < L.tamanho; i++) {
+        if (L.Tab[i] < min) {
+            min = L.Tab[i];
+        }
+    }
+
+    return min;
+}
+
+
 void exibirLista(Lista L) {
 
     if (L.tamanho > 0) {
         printf("\n\n");
 
-        for (int i = 0; i < L.tamanho; i++) {
-            printf(" %d ", L.Tab[i]);
-        }
+    for (int i = 0; i < L.tamanho; i++) {
+        printf(" %d ", L.Tab[i]);
+    }
 
-        printf("\n");
+    printf("\n");
 
     } else {
         printf("\n\nLista vazia.\n");
