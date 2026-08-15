@@ -33,5 +33,6 @@ Lista uniaoSemRepeticao(Lista, Lista);
 Lista removerDuplicatas(Lista);
 
 void exibirLista(Lista);
+void exibirNumero(int);
 
 #endif

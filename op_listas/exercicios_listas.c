@@ -12,23 +12,18 @@ int main() {
     Lista B = criarListaCrescente(5);
     Lista C = criarListaAleatoria(5);
 
+    int z = 0;
+
     //exibirLista(A);
     //exibirLista(B);
 
     C = copiarLista(B);
     exibirLista(C);
 
-    //C = juntarListas(C, C);
-    //exibirLista(C);
+    z = buscarElemento(C, 5);
+    exibirNumero(z);
 
-    C = inverterLista(C);
-    exibirLista(C);
-
-    C = inserirFim(C, 117);
-    exibirLista(C);
-
-    C = removerPrimeiro(C, 2);
-    exibirLista(C);
+    
 
     /* Sugestao de ordem:
        1. criacao/exibicao
@@ -158,6 +153,23 @@ Lista removerPrimeiro(Lista L, int num) {
 }
 
 
+int buscarElemento(Lista L, int num) {
+
+    int busca = -1;
+    int i = 0;
+
+    while (L.Tab[i] != num && i < L.tamanho) {
+        i++;
+    }
+
+    if (i < L.tamanho) {
+        busca = L.Tab[i];
+    }
+
+    return busca;
+}
+
+
 void exibirLista(Lista L) {
 
     if (L.tamanho > 0) {
@@ -172,4 +184,10 @@ void exibirLista(Lista L) {
     } else {
         printf("\n\nLista vazia.\n");
     }
+}
+
+
+void exibirNumero(int num) {
+
+    printf("\n %d \n", num);
 }
