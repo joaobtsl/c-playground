@@ -23,6 +23,9 @@ int main() {
     z = buscarElemento(C, 5);
     exibirNumero(z);
 
+    z = contarOcorrencias(C, 23);
+    exibirNumero(z);
+
     
 
     /* Sugestao de ordem:
@@ -167,6 +170,20 @@ int buscarElemento(Lista L, int num) {
     }
 
     return busca;
+}
+
+
+int contarOcorrencias(Lista L, int num) {
+
+    int count = 0;
+
+    for (int i = 0; i < L.tamanho; i++) {
+        if (L.Tab[i] == num) {
+            count++;
+        }
+    }
+
+    return count;
 }
 
 
