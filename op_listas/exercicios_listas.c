@@ -174,12 +174,12 @@ int buscarElemento(Lista L, int num) {
     int busca = -1;
     int i = 0;
 
-    while (L.Tab[i] != num && i < L.tamanho) {
+    while (i < L.tamanho && L.Tab[i] != num) {
         i++;
     }
 
     if (i < L.tamanho) {
-        busca = L.Tab[i];
+        busca = i;
     }
 
     return busca;
@@ -202,7 +202,7 @@ int contarOcorrencias(Lista L, int num) {
 
 int maximo(Lista L) {
 
-    int max = -1;
+    int max = INT_MIN;
 
         for (int i = 0; i < L.tamanho; i++) {
             if (L.Tab[i] > max) {
