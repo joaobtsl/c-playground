@@ -9,7 +9,7 @@ int main() {
     
     srand(time(NULL));
 
-    // Lista A = criarListaVazia();
+    Lista A = criarListaVazia();
     // Lista B = criarListaCrescente(5);
     Lista C = criarListaAleatoria(5);
 
@@ -31,6 +31,12 @@ int main() {
     exibirNumero(z);
 
     z = minimo(C);
+    exibirNumero(z);
+
+    z = verificarCrescente(C);
+    exibirNumero(z);
+
+    z = verificarCrescente(A);
     exibirNumero(z);
 
     
@@ -219,6 +225,23 @@ int minimo(Lista L) {
     }
 
     return min;
+}
+
+
+int verificarCrescente(Lista L) {
+
+    int cres = 0;
+    int i = 0;
+
+    while (cres == 0 && i < L.tamanho - 1) {
+        if (L.Tab[i] > L.Tab[i + 1]) {
+            cres = 1;
+        }
+
+        i++;
+    }
+
+    return cres;
 }
 
 
