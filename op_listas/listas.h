@@ -1,11 +1,11 @@
-#ifndef EXERCICIOS_LISTAS_H
-#define EXERCICIOS_LISTAS_H
+#ifndef LISTAS_H
+#define LISTAS_H
 
-#define Max 20
+#define LISTA_MAX 20
 
 typedef struct {
     int tamanho;
-    int Tab[Max];
+    int Tab[LISTA_MAX];
 } Lista;
 
 /* SEM PONTEIROS: as funcoes que alteram a lista devolvem uma nova Lista */

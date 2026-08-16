@@ -1,22 +1,12 @@
-#include "exercicios_listas.h"
+#include "listas.h"
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
 #include <limits.h>
 
-int main() {
-    
-    srand(time(NULL));
 
-    Lista A = criarListaVazia();
-    Lista B = criarListaCrescente(5);
-    Lista C = criarListaAleatoria(5);
-
-    return 0;
-}
-
-/* Implemente aqui as funcoes declaradas em exercicios_listas.h. */
+/* Implementação das funcoes declaradas em listas.h. */
 Lista criarListaVazia() {
 
     Lista L;
