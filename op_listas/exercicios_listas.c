@@ -12,9 +12,13 @@ int main() {
     Lista A = criarListaVazia();
     Lista B = criarListaCrescente(5);
     Lista C = criarListaAleatoria(5);
+    Lista D = criarListaCrescente(10);
     int z = 0;
 
-    C = interseccaoLista(B, B);
+    C = interseccaoLista(B, D);
+    exibirLista(C);
+
+    C = uniaoSemRepeticao(B, D);
     exibirLista(C);
 
     return 0;
@@ -261,7 +265,60 @@ Lista interseccaoSemRepeticao(Lista A, Lista B) {
 }
 
 
+Lista uniaoSemRepeticao(Lista A, Lista B) {
 
+    Lista C = criarListaVazia();
+
+    for (int i = 0; i < A.tamanho; i++) {
+        if (buscarElemento(C, A.Tab[i]) == -1) {
+            C = inserirFim(C, A.Tab[i]);
+        }
+    }
+
+    for (int i = 0; i < B.tamanho; i++) {
+        if (buscarElemento(C, B.Tab[i]) == -1) {
+            C = inserirFim(C, B.Tab[i]);
+        }
+    }
+
+    return C;
+}
+
+
+
+Lista uniaoSemRepeticao8(Lista A, Lista B) {
+
+    int novoTam = A.tamanho + B.tamanho;
+    int j = 0;
+
+    for (int i = A.tamanho; i < novoTam; i++) {
+        A.Tab[i] = B.Tab[j];
+        j++;
+    }
+
+    A.tamanho = novoTam;
+
+    for (int i = 0; i < A.tamanho - 1; i++) {
+
+        for (int j = i + 1; j < A.tamanho; j++) {
+
+            if (A.Tab[i] == A.Tab[j] && i < j) {
+
+                for (j; j < A.tamanho; j++) {
+
+                    A.Tab[j] = A.Tab[j + 1];
+                    A.tamanho--;
+                }
+            } else if (i == j) {
+
+                A.tamanho--;
+            }
+        }
+        
+    }
+
+    return A;
+}
 
 
 void exibirLista(Lista L) {
