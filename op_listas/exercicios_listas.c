@@ -9,13 +9,13 @@ int main() {
     
     srand(time(NULL));
 
-    Lista A = criarListaVazia();
+    //Lista A = criarListaVazia();
     Lista B = criarListaCrescente(5);
     Lista C = criarListaAleatoria(5);
     Lista D = criarListaCrescente(10);
-    int z = 0;
+    //int z = 0;
 
-    C = interseccaoLista(B, D);
+    C = juntarListas(B, D);
     exibirLista(C);
 
     C = uniaoSemRepeticao(B, D);
@@ -282,6 +282,27 @@ Lista uniaoSemRepeticao(Lista A, Lista B) {
     }
 
     return C;
+}
+
+
+Lista removerDuplicatas(Lista L) {
+
+    // buscar repetidas
+    for (int i = 0; i < L.tamanho - 1; i++) {
+
+        if (contarOcorrencias(L, L.Tab[i] > 1)) {
+
+            for (int j = i + 1; j < L.tamanho; j++) {
+
+                if (L.Tab[i] == L.Tab[j]) {
+
+                    L.Tab[j] = L.Tab[j + 1];
+                }
+            }
+            L.tamanho--;
+        }
+    }
+
 }
 
 
