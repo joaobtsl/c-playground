@@ -10,45 +10,12 @@ int main() {
     srand(time(NULL));
 
     Lista A = criarListaVazia();
-    // Lista B = criarListaCrescente(5);
+    Lista B = criarListaCrescente(5);
     Lista C = criarListaAleatoria(5);
-
     int z = 0;
 
-    //exibirLista(A);
-    //exibirLista(B);
-
-    //C = copiarLista(B);
+    C = interseccaoLista(B, B);
     exibirLista(C);
-
-    // z = buscarElemento(A, 5);
-    // exibirNumero(z);
-
-    // z = contarOcorrencias(A, 23);
-    // exibirNumero(z);
-
-    z = maximo(C);
-    exibirNumero(z);
-
-    z = minimo(C);
-    exibirNumero(z);
-
-    z = verificarCrescente(C);
-    exibirNumero(z);
-
-    z = verificarCrescente(A);
-    exibirNumero(z);
-
-    
-
-    /* Sugestao de ordem:
-       1. criacao/exibicao
-       2. copia/limpeza/juncao
-       3. maximo/minimo/busca
-       4. inversao
-       5. interseccao/uniao
-       6. desafios
-    */
 
     return 0;
 }
@@ -108,19 +75,19 @@ Lista limparLista(Lista L) {
 }
 
 
-Lista juntarListas(Lista L1, Lista L2) {
+Lista juntarListas(Lista A, Lista B) {
 
     int j = 0;
-    int novoTam = L1.tamanho + L2.tamanho;
+    int novoTam = A.tamanho + B.tamanho;
   
-    for (int i = L1.tamanho; i < novoTam; i++) {
-        L1.Tab[i] = L2.Tab[j];
+    for (int i = A.tamanho; i < novoTam; i++) {
+        A.Tab[i] = B.Tab[j];
         j++;
     }
 
-    L1.tamanho = novoTam;
+    A.tamanho = novoTam;
 
-    return L1;
+    return A;
 }
 
 
@@ -242,6 +209,22 @@ int verificarCrescente(Lista L) {
     }
 
     return cres;
+}
+
+
+Lista interseccaoLista(Lista A, Lista B) {
+
+    Lista C = criarListaVazia();
+
+    for (int i = 0; i < A.tamanho; i++) {
+        for (int j = 0; j < B.tamanho; j++) {
+            if (A.Tab[i] == B.Tab[j]) {
+                C = inserirFim(C, A.Tab[i]);
+            }
+        }
+    }
+
+    return C;
 }
 
 
