@@ -228,6 +228,42 @@ Lista interseccaoLista(Lista A, Lista B) {
 }
 
 
+Lista interseccaoSemRepeticao(Lista A, Lista B) {
+
+    Lista C = criarListaVazia();
+
+    for (int i = 0; i < A.tamanho; i++) {
+
+        for (int j = 0; j < B.tamanho; j++) {
+
+            if (A.Tab[i] == B.Tab[j]) {
+
+                int duplicado = 0;
+                int k = 0;
+
+                while (k < C.tamanho && duplicado == 0) {
+
+                    if (A.Tab[i] == C.Tab[k]) {
+                        duplicado = 1;
+                    }
+
+                    k++;
+                }
+
+                if (!duplicado) {
+                    C = inserirFim(C, A.Tab[i]);
+                }
+            }
+        }
+    }
+
+    return C;
+}
+
+
+
+
+
 void exibirLista(Lista L) {
 
     if (L.tamanho > 0) {
