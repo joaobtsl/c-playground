@@ -18,7 +18,7 @@ int main() {
     C = juntarListas(B, D);
     exibirLista(C);
 
-    C = uniaoSemRepeticao(B, D);
+    C = removerDuplicatas(C);
     exibirLista(C);
 
     return 0;
@@ -287,22 +287,26 @@ Lista uniaoSemRepeticao(Lista A, Lista B) {
 
 Lista removerDuplicatas(Lista L) {
 
-    // buscar repetidas
     for (int i = 0; i < L.tamanho - 1; i++) {
 
-        if (contarOcorrencias(L, L.Tab[i] > 1)) {
+        int j = i + 1;
 
-            for (int j = i + 1; j < L.tamanho; j++) {
+        while (j < L.tamanho) {
 
-                if (L.Tab[i] == L.Tab[j]) {
+            if (L.Tab[i] == L.Tab[j]) {
 
-                    L.Tab[j] = L.Tab[j + 1];
+                for (int k = j; k < L.tamanho - 1; k++) {
+                    L.Tab[k] = L.Tab[k + 1];
                 }
+
+                L.tamanho--;
+
+            } else {
+                j++;
             }
-            L.tamanho--;
         }
     }
-
+    return L;
 }
 
 
