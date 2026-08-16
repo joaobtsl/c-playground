@@ -1,13 +1,25 @@
 #include "listas.h"
 
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h>
-#include <limits.h>
 
 
-/* Implementação das funcoes declaradas em listas.h. */
-Lista criarListaVazia() {
+static int limitarTamanho(int tam) {
+
+    if (tam < 0) {
+        return 0;
+    }
+
+    if (tam > LISTA_MAX) {
+        return LISTA_MAX;
+    }
+
+    return tam;
+}
+
+
+Lista criarListaVazia(void) {
 
     Lista L;
     L.tamanho = 0;
@@ -18,9 +30,9 @@ Lista criarListaVazia() {
 Lista criarListaCrescente(int tam) {
 
     Lista L;
-    L.tamanho = tam;
+    L.tamanho = limitarTamanho(tam);
 
-    for (int i = 0; i < tam; i++) {
+    for (int i = 0; i < L.tamanho; i++) {
         L.Tab[i] = i;
     }
 
@@ -31,9 +43,9 @@ Lista criarListaCrescente(int tam) {
 Lista criarListaAleatoria(int tam) {
 
     Lista L;
-    L.tamanho = tam;
+    L.tamanho = limitarTamanho(tam);
 
-    for (int i = 0; i < tam; i++) {
+    for (int i = 0; i < L.tamanho; i++) {
         L.Tab[i] = rand() % 9999;
     }
 
@@ -64,14 +76,11 @@ Lista limparLista(Lista L) {
 Lista juntarListas(Lista A, Lista B) {
 
     int j = 0;
-    int novoTam = A.tamanho + B.tamanho;
-  
-    for (int i = A.tamanho; i < novoTam; i++) {
-        A.Tab[i] = B.Tab[j];
+
+    while (j < B.tamanho && !listaCheia(A)) {
+        A = inserirFim(A, B.Tab[j]);
         j++;
     }
-
-    A.tamanho = novoTam;
 
     return A;
 }
@@ -82,7 +91,7 @@ Lista inverterLista(Lista L) {
     Lista aux;
     aux.tamanho = L.tamanho;
     int j = 0;
-    
+
     for (int i = L.tamanho - 1; i >= 0; i--) {
         aux.Tab[j] = L.Tab[i];
         j++;
@@ -93,6 +102,10 @@ Lista inverterLista(Lista L) {
 
 
 Lista inserirFim(Lista L, int num) {
+
+    if (listaCheia(L)) {
+        return L;
+    }
 
     L.Tab[L.tamanho] = num;
     L.tamanho++;
@@ -157,11 +170,11 @@ int maximo(Lista L) {
 
     int max = INT_MIN;
 
-        for (int i = 0; i < L.tamanho; i++) {
-            if (L.Tab[i] > max) {
-                max = L.Tab[i];
-            }
+    for (int i = 0; i < L.tamanho; i++) {
+        if (L.Tab[i] > max) {
+            max = L.Tab[i];
         }
+    }
 
     return max;
 }
@@ -198,12 +211,30 @@ int verificarCrescente(Lista L) {
 }
 
 
+int listaVazia(Lista L) {
+
+    return L.tamanho == 0;
+}
+
+
+int listaCheia(Lista L) {
+
+    return L.tamanho >= LISTA_MAX;
+}
+
+
+int tamanhoLista(Lista L) {
+
+    return L.tamanho;
+}
+
+
 Lista interseccaoLista(Lista A, Lista B) {
 
     Lista C = criarListaVazia();
 
-    for (int i = 0; i < A.tamanho; i++) {
-        for (int j = 0; j < B.tamanho; j++) {
+    for (int i = 0; i < A.tamanho && !listaCheia(C); i++) {
+        for (int j = 0; j < B.tamanho && !listaCheia(C); j++) {
             if (A.Tab[i] == B.Tab[j]) {
                 C = inserirFim(C, A.Tab[i]);
             }
@@ -218,9 +249,9 @@ Lista interseccaoSemRepeticao(Lista A, Lista B) {
 
     Lista C = criarListaVazia();
 
-    for (int i = 0; i < A.tamanho; i++) {
+    for (int i = 0; i < A.tamanho && !listaCheia(C); i++) {
 
-        for (int j = 0; j < B.tamanho; j++) {
+        for (int j = 0; j < B.tamanho && !listaCheia(C); j++) {
 
             if (A.Tab[i] == B.Tab[j]) {
 
@@ -251,13 +282,13 @@ Lista uniaoSemRepeticao(Lista A, Lista B) {
 
     Lista C = criarListaVazia();
 
-    for (int i = 0; i < A.tamanho; i++) {
+    for (int i = 0; i < A.tamanho && !listaCheia(C); i++) {
         if (buscarElemento(C, A.Tab[i]) == -1) {
             C = inserirFim(C, A.Tab[i]);
         }
     }
 
-    for (int i = 0; i < B.tamanho; i++) {
+    for (int i = 0; i < B.tamanho && !listaCheia(C); i++) {
         if (buscarElemento(C, B.Tab[i]) == -1) {
             C = inserirFim(C, B.Tab[i]);
         }
@@ -288,28 +319,23 @@ Lista removerDuplicatas(Lista L) {
             }
         }
     }
+
     return L;
 }
 
 
 void exibirLista(Lista L) {
 
-    if (L.tamanho > 0) {
-        printf("\n\n");
+    if (listaVazia(L)) {
+        printf("\n\nLista vazia.\n");
+        return;
+    }
+
+    printf("\n\n");
 
     for (int i = 0; i < L.tamanho; i++) {
         printf(" %d ", L.Tab[i]);
     }
 
     printf("\n");
-
-    } else {
-        printf("\n\nLista vazia.\n");
-    }
-}
-
-
-void exibirNumero(int num) {
-
-    printf("\n %d \n", num);
 }
