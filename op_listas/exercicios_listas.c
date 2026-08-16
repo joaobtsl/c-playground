@@ -9,17 +9,9 @@ int main() {
     
     srand(time(NULL));
 
-    //Lista A = criarListaVazia();
+    Lista A = criarListaVazia();
     Lista B = criarListaCrescente(5);
     Lista C = criarListaAleatoria(5);
-    Lista D = criarListaCrescente(10);
-    //int z = 0;
-
-    C = juntarListas(B, D);
-    exibirLista(C);
-
-    C = removerDuplicatas(C);
-    exibirLista(C);
 
     return 0;
 }
