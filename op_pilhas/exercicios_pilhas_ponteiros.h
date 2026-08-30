@@ -1,30 +1,31 @@
 #ifndef EXERCICIOS_PILHAS_PONTEIROS_H
 #define EXERCICIOS_PILHAS_PONTEIROS_H
 
-#define Max 250
 #define FANTASMA '@'
 
-typedef struct {
-    int topo;
-    unsigned char vetor[Max];
-} PilhaP;
+typedef struct celula {
+    unsigned char dado;
+    struct celula *prox;
+} Celula;
 
-/* COM PONTEIROS */
-void criarPilhaP(PilhaP *);
-int pilhaVaziaP(PilhaP *);
-int pilhaCheiaP(PilhaP *);
-unsigned char acessarTopoP(PilhaP *);
-void pushPilhaP(PilhaP *, unsigned char);
-void popPilhaP(PilhaP *);
-void esvaziarPilhaP(PilhaP *);
+typedef struct {
+    Celula *topo;
+} Pilha;
+
+/* OPERACOES BASICAS */
+void criarPilha(Pilha *);
+int pilhaVazia(Pilha *);
+unsigned char acessarTopo(Pilha *);
+void pushPilha(Pilha *, unsigned char);
+void popPilha(Pilha *);
+void esvaziarPilha(Pilha *);
 
 /* EXERCICIOS */
-void copiarPilhaP(PilhaP *, PilhaP *);
-void inverterPilhaP(PilhaP *);
-int compararPilhasP(PilhaP *, PilhaP *);
-void removerOcorrenciasP(PilhaP *, unsigned char); // Preserve a ordem dos demais elementos
+void copiarPilha(Pilha *, Pilha *);
+void inverterPilha(Pilha *);
+int compararPilhas(Pilha *, Pilha *);
+void removerOcorrencias(Pilha *, unsigned char);
 
-/* DESAFIO: use apenas operacoes de pilha e uma pilha auxiliar */
-void ordenarPilhaP(PilhaP *); // Menor elemento deve ficar no fundo
+void ordenarPilha(Pilha *);
 
 #endif
