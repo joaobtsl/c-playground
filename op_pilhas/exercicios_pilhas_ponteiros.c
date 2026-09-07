@@ -71,6 +71,20 @@ void esvaziarPilha(Pilha *P) {
 }
 
 
+void copiarPilha(Pilha *P1, Pilha *P2) {
+
+    if (P1->topo != NULL) {
+
+        if (P2->topo != NULL) {
+
+            while (P1->topo)
+
+        } else {
+
+        }
+}
+
+
 void exibirPilha(Pilha *P) {
 
     Celula *aux = P->topo;
