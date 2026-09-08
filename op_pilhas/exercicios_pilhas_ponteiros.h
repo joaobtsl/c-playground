@@ -10,11 +10,8 @@ typedef struct celula {
     struct celula *prox;
 } Celula;
 
-/*
- * Pilha dinamica encadeada por ponteiros.
- * As operacoes recebem um ponteiro para a Pilha e alteram a propria pilha.
- * A pilha cresce conforme a memoria disponivel, sem limite fixo de elementos.
- */
+/* Pilha dinamica encadeada por ponteiros. */
+
 typedef struct {
     Celula *topo;
 } Pilha;
@@ -34,5 +31,7 @@ int compararPilhas(Pilha *, Pilha *);               // Compara duas pilhas
 void removerOcorrencias(Pilha *, unsigned char);    // Remove ocorrencias do valor
 
 void ordenarPilha(Pilha *);     // Ordena os elementos da pilha
+
+void exibirPilha(Pilha *);      // Exibe os itens na pilha
 
 #endif
