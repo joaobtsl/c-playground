@@ -24,7 +24,13 @@ int main() {
     exibirPilha(&A);
     exibirPilha(&B);
 
-    printf("\n %d ", compararPilhas(&C, &C));
+    // removerOcorrencias(&A, '5');
+    // removerOcorrencias(&A, '2');
+
+    popPilha(&A);
+    exibirPilha(&A);
+
+    // printf("\n %d ", compararPilhas(&C, &C));
 
     return 0;
 }
@@ -65,13 +71,18 @@ void pushPilha(Pilha *P, unsigned char dado) {
 }
 
 
-void popPilha(Pilha *P) {
+unsigned char popPilha(Pilha *P) {
+
+    unsigned char ret;
 
     if (P->topo != NULL) {
         Celula *aux = P->topo;
+        ret = aux->dado;
         P->topo = P->topo->prox;
         free(aux);
     }
+
+    return ret;
 }
 
 
@@ -158,6 +169,24 @@ int compararPilhas(Pilha *P1, Pilha *P2) {
     }
 
     return result;
+}
+
+
+void removerOcorrencias(Pilha *P, unsigned char c) {
+
+    if (P->topo != NULL) {
+
+        Celula *aux = P->topo;
+
+        while (aux != NULL) {
+
+            if (aux->dado == c) {
+                popPilha(P);
+            }
+
+            aux = aux->prox;
+        }
+    }
 }
 
 

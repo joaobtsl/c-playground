@@ -21,7 +21,7 @@ void criarPilha(Pilha *);
 int pilhaVazia(Pilha *);                    // 1 se vazia; 0 caso contrario
 unsigned char acessarTopo(Pilha *);         // Retorna o elemento do topo
 void pushPilha(Pilha *, unsigned char);     // Insere um elemento no topo
-void popPilha(Pilha *);                     // Remove o elemento do topo
+unsigned char popPilha(Pilha *);            // Remove o elemento do topo
 void esvaziarPilha(Pilha *);                // Remove todos os elementos
 
 /* Exercicios */
