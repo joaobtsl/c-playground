@@ -11,17 +11,18 @@ typedef struct {
     int ocupado;
 } EntradaHash;
 
-/* BASICOS */
-unsigned char hashResto(TipoChave);                 // Calcule chave % HASH_MAX
-void contarHashes(TipoChave[], int, int[]);        // Conte quantas chaves caem em cada indice
-int contarColisoes(TipoChave[], int);              // Conte colisoes sem montar tabela
+/* OPERACOES OBRIGATORIAS */
+unsigned char hashResto(TipoChave);                 // Calcula o indice usando chave % HASH_MAX
+void inicializarTabela(EntradaHash[]);              // Marca todas as posicoes como livres
+int inserirHashLinear(EntradaHash[], TipoChave);    // Insere usando sondagem linear; retorna o indice ou -1
+int buscarHashLinear(EntradaHash[], TipoChave);     // Busca uma chave e retorna o indice ou -1
 
-/* TABELA HASH */
-void inicializarTabela(EntradaHash[]);              // Marque todas as posicoes como livres
-int inserirHashLinear(EntradaHash[], TipoChave);    // Resolva colisao por sondagem linear
-int buscarHashLinear(EntradaHash[], TipoChave);     // Retorne o indice da chave ou -1
+/* EXERCICIOS DE HASHING */
+void contarHashes(TipoChave[], int, int[]);         // Conta quantas chaves caem em cada indice antes de tratar colisoes
+int contarColisoes(TipoChave[], int);               // Conta quantas colisoes ocorreriam pela funcao hash
 
-/* DESAFIO: pesquise apenas o conceito de fator de carga */
-double fatorCarga(EntradaHash[]);                   // Razao entre posicoes ocupadas e tamanho da tabela
+/* DESAFIOS */
+double fatorCarga(EntradaHash[]);                   // Calcula ocupados / HASH_MAX
+int removerHashLinear(EntradaHash[], TipoChave);    // Remove uma chave sem quebrar buscas por sondagem linear
 
 #endif
