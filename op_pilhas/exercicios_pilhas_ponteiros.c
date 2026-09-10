@@ -14,6 +14,12 @@ int main() {
     pushPilha(&A, '3');
     pushPilha(&A, '4');
     pushPilha(&A, '5');
+    pushPilha(&A, '5');
+    pushPilha(&A, '5');
+    pushPilha(&A, '5');
+    pushPilha(&A, '5');
+    pushPilha(&A, '5');
+    pushPilha(&A, '5');
 
     pushPilha(&B, '6');
     pushPilha(&B, '7');
@@ -21,13 +27,14 @@ int main() {
     pushPilha(&B, '9');
     pushPilha(&B, '0');
 
-    exibirPilha(&A);
-    exibirPilha(&B);
+    //exibirPilha(&A);
+    // exibirPilha(&B);
 
-    // removerOcorrencias(&A, '5');
+    removerOcorrencias(&A, '5');
     // removerOcorrencias(&A, '2');
 
-    popPilha(&A);
+    // popPilha(&A);
+
     exibirPilha(&A);
 
     // printf("\n %d ", compararPilhas(&C, &C));
@@ -174,19 +181,23 @@ int compararPilhas(Pilha *P1, Pilha *P2) {
 
 void removerOcorrencias(Pilha *P, unsigned char c) {
 
-    if (P->topo != NULL) {
+    Pilha P2;
+    criarPilha(&P2);
 
-        Celula *aux = P->topo;
+    unsigned char aux;
 
-        while (aux != NULL) {
+    while (!pilhaVazia(P)) {
 
-            if (aux->dado == c) {
-                popPilha(P);
-            }
-
-            aux = aux->prox;
+        aux = popPilha(P);
+        
+        if (aux != c) {
+            pushPilha(&P2, aux);
         }
     }
+
+    inverterPilha(&P2);
+    copiarPilha(&P2, P);
+    esvaziarPilha(&P2);
 }
 
 

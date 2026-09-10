@@ -29,8 +29,7 @@ void copiarPilha(Pilha *, Pilha *);                 // Copia uma pilha para outr
 void inverterPilha(Pilha *);                        // Inverte a ordem dos elementos
 int compararPilhas(Pilha *, Pilha *);               // Compara duas pilhas
 void removerOcorrencias(Pilha *, unsigned char);    // Remove ocorrencias do valor
-
-void ordenarPilha(Pilha *);     // Ordena os elementos da pilha
+void ordenarPilha(Pilha *);                         // Ordena os elementos da pilha
 
 void exibirPilha(Pilha *);      // Exibe os itens na pilha
 
