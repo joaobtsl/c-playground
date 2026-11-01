@@ -201,6 +201,14 @@ void removerOcorrencias(Pilha *P, unsigned char c) {
 }
 
 
+void ordenarPilha(Pilha *P) {
+
+    if (P->topo != NULL) {
+        
+    }
+}
+
+
 void exibirPilha(Pilha *P) {
 
     Celula *aux = P->topo;
